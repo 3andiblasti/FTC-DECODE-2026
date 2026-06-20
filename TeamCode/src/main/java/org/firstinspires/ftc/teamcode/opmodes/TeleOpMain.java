@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmodes;
 
+import static org.firstinspires.ftc.teamcode.config.RobotConstants.DEFENSE_INIT;
+import static org.firstinspires.ftc.teamcode.config.RobotConstants.DEFENSE_OPEN;
+
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.config.HardwareBot;
@@ -12,6 +15,7 @@ import org.firstinspires.ftc.teamcode.subsystems.VisionSystem; //Ton nouveau sub
 import org.firstinspires.ftc.vision.apriltag.AprilTagDetection;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 @TeleOp(name="Main Manual")
@@ -22,6 +26,7 @@ public class TeleOpMain extends LinearOpMode {
     Outtake outtake;
     Gate gate;
     VisionSystem vision;
+    Servo servoDefense;
 
     //Variables pour le calcul PD (Anti-Spike)
     //double lastError = 0;
@@ -35,12 +40,14 @@ public class TeleOpMain extends LinearOpMode {
         outtake = new Outtake(robot);
         gate    = new Gate(robot);
         vision  = new VisionSystem(hardwareMap);
-
+        servoDefense = robot.servoDefense;
         waitForStart();
 
         while (opModeIsActive()) {
 
             AprilTagDetection tag = vision.getTargetTag(RobotConstants.TARGET_TAG_ID);
+            telemetry.addData("AprilTag Status", tag != null ? "✅ Detected" : "❌ Not Detected");
+            telemetry.update();
 
             if (tag != null && gamepad1.right_trigger > 0.2) {
                 // Tu récupères la distance ICI...
@@ -48,9 +55,25 @@ public class TeleOpMain extends LinearOpMode {
 
                 // ...et tu l'envoies DIRECTEMENT au subsystem via l'argument
                 outtake.setVelocityFromDistance(distanceRelative);
+                servoDefense.setPosition(DEFENSE_OPEN);
+
+                telemetry.addData("Outtake velocity", (double) outtake.getVelocity());
+                telemetry.update();
             }
-            else if (gamepad1.right_trigger > 0.2) outtake.setVelocityFromDistance(82);
-            else outtake.stop();
+            else if (gamepad1.right_trigger > 0.2) {
+                outtake.setVelocityFromDistance(82);
+                servoDefense.setPosition(DEFENSE_OPEN);
+
+                telemetry.addData("Outtake velocity", (double) outtake.getVelocity());
+                telemetry.update();
+            }
+            else {
+                outtake.stop();
+                servoDefense.setPosition(DEFENSE_INIT);
+
+                telemetry.addData("Outtake velocity", (double) outtake.getVelocity());
+                telemetry.update();
+            }
             //Gamepad 2: drive + intake
             double forward = -gamepad2.right_stick_y;
             double strafe = -gamepad2.left_stick_x;
@@ -64,11 +87,16 @@ public class TeleOpMain extends LinearOpMode {
             else                               intake.stop();
 
 
-            if (gamepad1.b)      gate.open();
-            else if (gamepad1.y) gate.close();
+            if (gamepad1.b) {
+                intake.start();
+                gate.open();
+            }
+            else {
+                intake.stop();
+                gate.close();
+            }
 
-            telemetry.addData("Outtake velocity", (double) outtake.getVelocity());
-            telemetry.update();//
+
         }
     }
 }

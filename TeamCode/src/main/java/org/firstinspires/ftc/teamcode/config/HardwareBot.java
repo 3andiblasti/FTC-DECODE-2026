@@ -12,6 +12,8 @@ public class HardwareBot {
     public DcMotorEx outtake;
     public Servo servoLeft, servoRight;
 
+    public Servo servoDefense;
+
     public void init(HardwareMap hwMap) {
         leftFront  = hwMap.get(DcMotor.class, RobotConstants.LF_NAME);
         rightFront = hwMap.get(DcMotor.class, RobotConstants.RF_NAME);
@@ -22,6 +24,7 @@ public class HardwareBot {
         outtake = hwMap.get(DcMotorEx.class, RobotConstants.OUTTAKE_MOTOR);
         servoLeft    = hwMap.get(Servo.class,      RobotConstants.SERVO_LEFT);
         servoRight   = hwMap.get(Servo.class,      RobotConstants.SERVO_RIGHT);
+        servoDefense   = hwMap.get(Servo.class,      RobotConstants.SERVO_DEFENSE);
 
         //leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftBack.setDirection(DcMotor.Direction.REVERSE);
@@ -50,5 +53,6 @@ public class HardwareBot {
 
         servoLeft.setPosition(RobotConstants.GATE_LEFT_INIT);
         servoRight.setPosition(RobotConstants.GATE_RIGHT_INIT);
+        servoDefense.setPosition(RobotConstants.DEFENSE_INIT);
     }
 }

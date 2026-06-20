@@ -20,6 +20,7 @@ public class RobotConstants {
     public static final String OUTTAKE_MOTOR = "outtake";
     public static final String SERVO_LEFT    = "servoLeft";
     public static final String SERVO_RIGHT   = "servoRight";
+    public static final String SERVO_DEFENSE   = "servoDefense";
 
     // Drivetrain
     public static final double DRIVE_SPEED       = 0.85;
@@ -39,6 +40,11 @@ public class RobotConstants {
     // Gate servo positions
     public static final double GATE_LEFT_INIT  = 0.5;
     public static final double GATE_RIGHT_INIT = 0.6;
-    public static final double GATE_LEFT_OPEN  = 0.6;
-    public static final double GATE_RIGHT_OPEN = 0.5;
+    public static final double GATE_LEFT_OPEN  = 0.7;
+    public static final double GATE_RIGHT_OPEN = 0.4;
+
+    public static final double DEFENSE_INIT  = 0.6;
+
+    public static final double DEFENSE_OPEN  = 0.9;
+
 }
