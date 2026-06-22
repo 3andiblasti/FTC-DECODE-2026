@@ -89,6 +89,8 @@ public class TeleOpMain extends LinearOpMode {
 
             if (gamepad1.b) {
                 intake.start();
+                telemetry.addData("Intake velocity", (double) intake.getVelocity());
+                telemetry.update();
                 gate.open();
             }
             else {

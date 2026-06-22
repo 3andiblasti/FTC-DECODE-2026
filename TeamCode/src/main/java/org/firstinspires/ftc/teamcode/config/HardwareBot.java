@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 public class HardwareBot {
     public DcMotor leftFront, rightFront, leftBack, rightBack;
-    public DcMotor intake;
+    public DcMotorEx intake;
     public DcMotorEx outtake;
     public Servo servoLeft, servoRight;
 
@@ -20,7 +20,7 @@ public class HardwareBot {
         leftBack   = hwMap.get(DcMotor.class, RobotConstants.LB_NAME);
         rightBack  = hwMap.get(DcMotor.class, RobotConstants.RB_NAME);
 
-        intake       = hwMap.get(DcMotor.class,   RobotConstants.INTAKE_MOTOR);
+        intake       = hwMap.get(DcMotorEx.class,   RobotConstants.INTAKE_MOTOR);
         outtake = hwMap.get(DcMotorEx.class, RobotConstants.OUTTAKE_MOTOR);
         servoLeft    = hwMap.get(Servo.class,      RobotConstants.SERVO_LEFT);
         servoRight   = hwMap.get(Servo.class,      RobotConstants.SERVO_RIGHT);

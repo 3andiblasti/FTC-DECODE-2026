@@ -10,7 +10,8 @@ public class Intake {
         this.robot = robot;
     }
 
-    public void start() { robot.intake.setPower(RobotConstants.INTAKE_POWER); }
-    public void reverse() { robot.intake.setPower(-RobotConstants.INTAKE_POWER); }
-    public void stop() { robot.intake.setPower(0); }
+    public void start() { robot.intake.setVelocity(2000); }
+    public void reverse() { robot.intake.setVelocity(-2000); }
+    public void stop() { robot.intake.setVelocity(0); }
+    public double getVelocity()   { return robot.intake.getVelocity(); }
 }
