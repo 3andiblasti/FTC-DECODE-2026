@@ -82,15 +82,17 @@ public class TeleOpMain extends LinearOpMode {
             drive.drive(forward, strafe, rotate);
 
 
-            if (gamepad2.left_bumper)          intake.start();
-            else if (gamepad2.left_trigger > 0.4) intake.reverse();
-            else                               intake.stop();
-
+            if (gamepad2.b) {
+                intake.start();
+                gate.open();
+            }
+            else {
+                intake.stop();
+                gate.close();
+            }
 
             if (gamepad1.b) {
                 intake.start();
-                telemetry.addData("Intake velocity", (double) intake.getVelocity());
-                telemetry.update();
                 gate.open();
             }
             else {

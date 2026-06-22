@@ -7,6 +7,7 @@ public class RobotConstants {
     public static final String LB_NAME = "leftBack";
     public static final String RB_NAME = "rightBack";
 
+
     //April tag config
     public static double KP_ROTATE = 0.002;        // Force de rotation (P)
     public static double KD_ROTATE = 0.0001;       // Amortissement (D)
@@ -30,7 +31,7 @@ public class RobotConstants {
     public static final double INTAKE_POWER = 0.8;
 
     // Outtake motor velocity & PIDF
-    //public static final double OUTTAKE_VELOCITY = 2260;
+    public static final double OUTTAKE_VELOCITY = 2260;
     public static final double OUTTAKE_VEL_P    = 0.5;
     public static final double OUTTAKE_VEL_I    = 0;
     public static final double OUTTAKE_VEL_D    = 0;
@@ -45,6 +46,6 @@ public class RobotConstants {
 
     public static final double DEFENSE_INIT  = 0.6;
 
-    public static final double DEFENSE_OPEN  = 0.9;
+    public static final double DEFENSE_OPEN  = 0.8;
 
 }
